@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a1f14">
+    <meta name="description"
+        content="مسلم ليبيا - تطبيق إسلامي شامل | القرآن الكريم، مواقيت الصلاة، الأدعية، القبلة، الفتاوى الذكية">
+    <meta name="keywords" content="إسلام، قرآن، صلاة، أدعية، قبلة، ليبيا، تطبيق إسلامي">
+    <meta name="author" content="Yosef TST">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta property="og:title" content="مسلم ليبيا | Muslim Libya">
+    <meta property="og:description" content="تطبيق إسلامي شامل للمسلمين">
+    <meta property="og:type" content="website">
+    <title>مسلم ليبيا | Muslim Libya</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Install Banner -->
+    <div id="installBanner" class="install-banner" style="display:none;">
+        <div class="install-content">
+            <span class="install-icon">📲</span>
+            <div class="install-text">
+                <strong>تثبيت مسلم ليبيا</strong>
+                <small>أضف التطبيق إلى شاشتك الرئيسية</small>
+            </div>
+            <button id="installBtn" class="install-btn-action">تثبيت</button>
+            <button id="dismissInstall" class="install-dismiss">&times;</button>
+        </div>
+    </div>
+
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-logo">
+            <div class="splash-crescent">☪</div>
+            <h1 class="splash-title">مسلم ليبيا</h1>
+            <p class="splash-sub">Muslim Libya</p>
+            <div class="splash-loader">
+                <div class="loader-dot"></div>
+                <div class="loader-dot"></div>
+                <div class="loader-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="main-app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-area">
+                    <span class="logo-icon">☪</span>
+                    <span class="logo-name">مسلم ليبيا</span>
+                </div>
+                <div class="header-actions">
+                    <button id="langToggle" class="h-btn" title="Language"><span>EN</span></button>
+                    <button id="themeToggle" class="h-btn" title="Theme"><span>🌙</span></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sections -->
+        <main class="main-content">
+
+            <!-- ===== DASHBOARD ===== -->
+            <section id="dashboard" class="section active">
+                <div class="dash-bg-pattern"></div>
+                <div class="dash-content">
+                    <!-- Time & Date -->
+                    <div class="time-card glass">
+                        <div class="time-display" id="currentTime">--:--</div>
+                        <div class="date-hijri" id="hijriDate">-- ----- ----</div>
+                        <div class="date-greg" id="gregorianDate">-- ----- ----</div>
+                        <div class="location-row">
+                            <span>📍</span>
+                            <span id="cityName">جاري التحميل...</span>
+                        </div>
+                    </div>
+
+                    <!-- Ramadan -->
+                    <div class="ramadan-card glass">
+                        <span class="ram-star">✨</span>
+                        <span id="ramadanText">رمضان كريم - اللهم بلغنا رمضان</span>
+                        <span class="ram-star">✨</span>
+                    </div>
+
+                    <!-- Next Prayer -->
+                    <div class="next-prayer glass">
+                        <div class="np-label">الصلاة القادمة</div>
+                        <div class="np-name" id="nextPrayerName">--</div>
+                        <div class="np-countdown" id="countdown">00:00:00</div>
+                    </div>
+
+                    <!-- Prayer Grid -->
+                    <div class="prayer-grid">
+                        <div class="p-card glass" data-prayer="fajr">
+                            <div class="p-icon">🌅</div>
+                            <div class="p-name">الفجر</div>
+                            <div class="p-time" id="fajrTime">--:--</div>
+                        </div>
+                        <div class="p-card glass" data-prayer="sunrise">
+                            <div class="p-icon">☀️</div>
+                            <div class="p-name">الشروق</div>
+                            <div class="p-time" id="sunriseTime">--:--</div>
+                        </div>
+                        <div class="p-card glass" data-prayer="dhuhr">
+                            <div class="p-icon">🌤️</div>
+                            <div class="p-name">الظهر</div>
+                            <div class="p-time" id="dhuhrTime">--:--</div>
+                        </div>
+                        <div class="p-card glass" data-prayer="asr">
+                            <div class="p-icon">🌇</div>
+                            <div class="p-name">العصر</div>
+                            <div class="p-time" id="asrTime">--:--</div>
+                        </div>
+                        <div class="p-card glass" data-prayer="maghrib">
+                            <div class="p-icon">🌆</div>
+                            <div class="p-name">المغرب</div>
+                            <div class="p-time" id="maghribTime">--:--</div>
+                        </div>
+                        <div class="p-card glass" data-prayer="isha">
+                            <div class="p-icon">🌃</div>
+                            <div class="p-name">العشاء</div>
+                            <div class="p-time" id="ishaTime">--:--</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== QURAN ===== -->
+            <section id="quran" class="section">
+                <div class="sec-head">
+                    <h2>📖 القرآن الكريم</h2>
+                    <p>114 سورة - 8 قراء محترفين</p>
+                </div>
+                <div class="quran-controls glass">
+                    <div class="q-row">
+                        <label>📚 اختر السورة:</label>
+                        <select id="surahSelect" class="q-select">
+                            <option value="">-- اختر السورة --</option>
+                        </select>
+                    </div>
+                    <div class="q-row">
+                        <label>🎙️ اختر القارئ:</label>
+                        <select id="reciterSelect" class="q-select">
+                            <option value="">-- اختر القارئ --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="quran-display glass" id="quranText">
+                    <div class="q-placeholder">
+                        <div class="q-placeholder-icon">📖</div>
+                        <p>اختر سورة من القائمة لبدء القراءة</p>
+                    </div>
+                </div>
+                <div class="audio-controls glass" id="audioControls" style="display:none;">
+                    <div class="audio-btns">
+                        <button class="a-btn" id="prevAyahBtn" title="السابقة">⏮️</button>
+                        <button class="a-btn a-play" id="playBtn" title="تشغيل">▶️</button>
+                        <button class="a-btn a-stop" id="stopBtn" title="إيقاف">⏹️</button>
+                        <button class="a-btn" id="nextAyahBtn" title="التالية">⏭️</button>
+                    </div>
+                    <div class="audio-info">
+                        <span class="reciter-label" id="reciterLabel">القارئ: مشاري العفاسي</span>
+                    </div>
+                    <div class="audio-progress">
+                        <div class="progress-track">
+                            <div class="progress-bar-fill" id="audioProgress"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== TASBEEH ===== -->
+            <section id="tasbeeh" class="section">
+                <div class="sec-head">
+                    <h2>📿 السبحة الذكية</h2>
+                    <p>سبح واذكر الله</p>
+                </div>
+                <div class="tasbeeh-wrap">
+                    <div class="tasbeeh-card glass">
+                        <div class="dhikr-selector">
+                            <button class="dhikr-btn active" data-dhikr="سبحان الله">سبحان الله</button>
+                            <button class="dhikr-btn" data-dhikr="الحمد لله">الحمد لله</button>
+                            <button class="dhikr-btn" data-dhikr="الله أكبر">الله أكبر</button>
+                            <button class="dhikr-btn" data-dhikr="لا إله إلا الله">لا إله إلا الله</button>
+                            <button class="dhikr-btn" data-dhikr="أستغفر الله">أستغفر الله</button>
+                        </div>
+                        <div class="tasbeeh-current" id="currentDhikr">سبحان الله</div>
+                        <div class="counter-num" id="counterDisplay">0</div>
+                        <div class="counter-progress">
+                            <div class="cp-bar">
+                                <div class="cp-fill" id="progressFill"></div>
+                            </div>
+                            <span class="cp-text">الهدف: <span id="goalValue">33</span></span>
+                        </div>
+                        <button class="tasbeeh-main-btn" id="tasbeehBtn">
+                            <span>سبّح</span>
+                        </button>
+                        <div class="tasbeeh-actions">
+                            <button class="t-action" id="resetBtn">🔄 إعادة</button>
+                            <select id="goalSelect" class="t-goal-select">
+                                <option value="33">33</option>
+                                <option value="66">66</option>
+                                <option value="99">99</option>
+                                <option value="100" selected>100</option>
+                                <option value="500">500</option>
+                                <option value="1000">1000</option>
+                            </select>
+                        </div>
+                        <div class="total-count">الإجمالي: <span id="totalCount">0</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== DUA ===== -->
+            <section id="dua" class="section">
+                <div class="sec-head">
+                    <h2>🤲 مكتبة الأدعية والأذكار</h2>
+                    <p>أكثر من 50 دعاء وذكر</p>
+                </div>
+                <div class="dua-cats" id="duaCategories"></div>
+                <div class="dua-display glass" id="duaList">
+                    <div class="q-placeholder">
+                        <div class="q-placeholder-icon">🤲</div>
+                        <p>اختر فئة من الأعلى لعرض الأدعية</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== QIBLA ===== -->
+            <section id="qibla" class="section">
+                <div class="sec-head">
+                    <h2>🧭 اتجاه القبلة</h2>
+                    <p>حدد اتجاه الكعبة المشرفة</p>
+                </div>
+                <div class="qibla-wrap glass">
+                    <div class="compass-outer">
+                        <div class="compass-ring" id="compassCircle">
+                            <div class="compass-n">N</div>
+                            <div class="compass-kaaba">🕋</div>
+                            <div class="compass-arrow"></div>
+                        </div>
+                    </div>
+                    <div class="qibla-deg" id="directionText">--°</div>
+                    <div class="qibla-city" id="qiblaCity"></div>
+                    <button class="qibla-btn" id="calibrateBtn">🔄 معايرة البوصلة</button>
+                </div>
+            </section>
+
+            <!-- ===== CHATBOT ===== -->
+            <section id="chatbot" class="section">
+                <div class="sec-head">
+                    <h2>🤖 المساعد الإسلامي الذكي</h2>
+                    <p>اسأل أي سؤال ديني واحصل على إجابة فورية</p>
+                </div>
+                <div class="chat-wrap glass">
+                    <div class="chat-msgs" id="chatMessages">
+                        <div class="msg bot-msg">
+                            <div class="msg-avatar">🤖</div>
+                            <div class="msg-bubble">السلام عليكم ورحمة الله! أنا المساعد الإسلامي الذكي. اسألني أي سؤال
+                                في أمور الدين وسأجيبك بإذن الله مستنداً إلى القرآن الكريم والسنة النبوية الشريفة. 🌙
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-row">
+                        <input type="text" id="chatInput" class="chat-field" placeholder="اكتب سؤالك هنا..."
+                            autocomplete="off">
+                        <button id="sendBtn" class="chat-send">إرسال ➤</button>
+                    </div>
+                    <div class="chat-suggestions">
+                        <button class="sug-btn" data-q="ما حكم صلاة الجماعة؟">حكم صلاة الجماعة</button>
+                        <button class="sug-btn" data-q="كيف أتوضأ بشكل صحيح؟">كيفية الوضوء</button>
+                        <button class="sug-btn" data-q="ما فضل سورة الكهف؟">فضل سورة الكهف</button>
+                        <button class="sug-btn" data-q="ما هي أركان الإسلام؟">أركان الإسلام</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== TAFSIR & SCIENCES ===== -->
+            <section id="tafsir" class="section">
+                <div class="sec-head">
+                    <h2>📜 تفسير وعلوم القرآن</h2>
+                    <p>رواية قالون عن نافع</p>
+                </div>
+                <div class="tafsir-container glass">
+                    <div class="tafsir-selector">
+                        <select id="tafsirSurahSelect" class="q-select">
+                            <option value="">-- اختر السورة --</option>
+                        </select>
+                        <button class="action-btn" id="getTafsirBtn">عرض التفسير</button>
+                    </div>
+                    <div class="tafsir-content" id="tafsirContent">
+                        <p class="placeholder-text">اختر سورة لعرض التفسير الميسر وأحكام التلاوة برواية قالون</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ZAKAT CALCULATOR ===== -->
+            <section id="zakat" class="section">
+                <div class="sec-head">
+                    <h2>💰 حاسبة الزكاة</h2>
+                    <p>حساب دقيق بالدينار الليبي وأسعار الذهب</p>
+                </div>
+                <div class="zakat-card glass">
+                    <div class="gold-price-box">
+                        <span class="price-label">سعر جرام الذهب (عيار 24):</span>
+                        <span id="goldPrice" class="price-value">Loading...</span>
+                        <small>يتم التحديث تلقائياً</small>
+                    </div>
+                    <div class="form-group">
+                        <label>المبلغ النقدي (دينار ليبي)</label>
+                        <input type="number" id="cashAmount" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label>الذهب (جرام)</label>
+                        <input type="number" id="goldAmount" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label>الفضة (جرام)</label>
+                        <input type="number" id="silverAmount" placeholder="0">
+                    </div>
+                    <button id="calcZakatBtn" class="main-action-btn">احسب الزكاة</button>
+
+                    <div id="zakatResult" class="result-box hidden">
+                        <div class="result-row">
+                            <span>النصاب:</span>
+                            <span id="nisabValue">0</span>
+                        </div>
+                        <div class="result-row total">
+                            <span>الزكاة الواجبة:</span>
+                            <span id="zakatDue">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== KHATMA & CHALLENGES ===== -->
+            <section id="khatma" class="section">
+                <div class="sec-head">
+                    <h2>🏆 الختمة والتحديات</h2>
+                    <p>تابع إنجازك وجدد إيمانك</p>
+                </div>
+
+                <!-- Gamification Stats -->
+                <div class="stats-card glass">
+                    <div class="points-circle">
+                        <span id="userPoints">0</span>
+                        <small>نقطة</small>
+                    </div>
+                    <div class="streak-info">
+                        <span>🔥 أيام الالتزام: <span id="streakDays">0</span></span>
+                    </div>
+                </div>
+
+                <!-- Khatma Planner -->
+                <div class="khatma-planner glass">
+                    <h3>خطة الختمة</h3>
+                    <div class="plan-setup">
+                        <label>أريد ختم القرآن في:</label>
+                        <div class="days-input">
+                            <input type="number" id="khatmaDays" value="30" min="1">
+                            <span>يوم</span>
+                        </div>
+                        <button id="createPlanBtn" class="sm-btn">إنشاء الخطة</button>
+                    </div>
+                    <div id="khatmaSchedule" class="schedule-display hidden">
+                        <div class="daily-target">
+                            <span>عليك قراءة:</span>
+                            <strong id="pagesPerDay">0</strong>
+                            <span>صفحة يومياً</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="fill" id="khatmaProgress" style="width: 0%"></div>
+                        </div>
+                        <button id="markReadBtn" class="sm-btn check-btn">✅ أتممت ورد اليوم</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== SETTINGS ===== -->
+            <section id="settings" class="section">
+                <div class="sec-head">
+                    <h2>⚙️ الإعدادات</h2>
+                </div>
+                <div class="settings-list glass">
+                    <div class="setting-item">
+                        <label>تنبيهات الأذان</label>
+                        <input type="checkbox" id="adhanNotifyToggle" checked>
+                    </div>
+                    <div class="setting-item">
+                        <label>صوت الأذان</label>
+                        <select id="adhanSoundSelect">
+                            <option value="makkah">أذان مكة المكرمة</option>
+                            <option value="madina">أذان المدينة المنورة</option>
+                            <option value="alafasy">مشاري العفاسي</option>
+                            <option value="libya">الأذان الليبي</option>
+                        </select>
+                    </div>
+                    <button id="testAdhanBtn" class="sm-btn">🔊 تجربة الصوت</button>
+
+                    <hr class="divider">
+
+                    <div class="setting-item">
+                        <label>مفتاح API المساعد الذكي (Gemini)</label>
+                        <input type="text" id="userApiKey" placeholder="أدخل مفتاحك هنا">
+                        <button id="saveKeyBtn" class="sm-btn">حفظ</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Nav -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-section="dashboard">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">الرئيسية</span>
+            </button>
+            <button class="nav-btn" data-section="quran">
+                <span class="nav-icon">📖</span>
+                <span class="nav-text">القرآن</span>
+            </button>
+            <button class="nav-btn" data-section="chatbot">
+                <span class="nav-icon">🤖</span>
+                <span class="nav-text">مساعد</span>
+            </button>
+            <button class="nav-btn" data-section="khatma">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-text">الختمة</span>
+            </button>
+            <button class="nav-btn" data-section="settings">
+                <!-- Using Settings as the 'More' entry point effectively for now, or just Settings -->
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">الإعدادات</span>
+            </button>
+        </nav>
+
+        <!-- FAB for Menu (Floating Action Button) for extra tools like Zakat, Qibla, Dua -->
+        <button id="menuFab" class="menu-fab">☰</button>
+
+        <!-- Slide-up Menu for extra tools -->
+        <div id="toolsMenu" class="tools-menu hidden">
+            <div class="tools-grid">
+                <button class="nav-btn tool-item" data-section="dua">
+                    <span class="tool-icon">🤲</span>
+                    <span>الأدعية</span>
+                </button>
+                <button class="nav-btn tool-item" data-section="tasbeeh">
+                    <span class="tool-icon">📿</span>
+                    <span>السبحة</span>
+                </button>
+                <button class="nav-btn tool-item" data-section="qibla">
+                    <span class="tool-icon">🧭</span>
+                    <span>القبلة</span>
+                </button>
+                <button class="nav-btn tool-item" data-section="zakat">
+                    <span class="tool-icon">💰</span>
+                    <span>الزكاة</span>
+                </button>
+                <button class="nav-btn tool-item" data-section="tafsir">
+                    <span class="tool-icon">📜</span>
+                    <span>التفسير</span>
+                </button>
+            </div>
+            <button id="closeMenuBtn" class="close-menu">✕ إغلاق</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

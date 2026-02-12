@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a472a">
+    <meta name="description" content="مسلم ليبيا - تطبيق إسلامي شامل">
+    <title>مسلم ليبيا | Muslim Libya</title>
+    <link rel="manifest" href="manifest.json">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="muslim-libya-styles.css">
+</head>
+
+<body>
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="splash-screen active">
+        <div class="splash-logo">
+            <div class="crescent-moon"></div>
+            <h1 class="logo-text">مسلم ليبيا</h1>
+            <p class="logo-subtitle">Muslim Libya</p>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="main-app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-small">
+                    <span class="crescent-icon">☪</span>
+                    <span class="app-name">مسلم ليبيا</span>
+                </div>
+                <div class="header-actions">
+                    <button id="langToggle" class="icon-btn">
+                        <span>EN</span>
+                    </button>
+                    <button id="themeToggle" class="icon-btn">
+                        <span>🌙</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="dashboard-hero">
+                    <div class="mosque-bg"></div>
+                    <div class="hero-content">
+                        <div class="date-time-card glass-card">
+                            <div class="current-time" id="currentTime">--:--</div>
+                            <div class="hijri-date" id="hijriDate">-- ----- ----</div>
+                            <div class="gregorian-date" id="gregorianDate">-- ----- ----</div>
+                            <div class="location" id="location">
+                                <span class="location-icon">📍</span>
+                                <span id="cityName">جاري التحميل...</span>
+                            </div>
+                        </div>
+
+                        <!-- Ramadan Banner -->
+                        <div class="ramadan-banner glass-card">
+                            <div class="banner-content" id="ramadanBanner">
+                                <span class="star-icon">✨</span>
+                                <span id="ramadanText">قريباً في رمضان</span>
+                                <span class="star-icon">✨</span>
+                            </div>
+                        </div>
+
+                        <!-- Next Prayer -->
+                        <div class="next-prayer-card glass-card">
+                            <div class="next-prayer-label">الصلاة القادمة</div>
+                            <div class="next-prayer-name" id="nextPrayerName">الفجر</div>
+                            <div class="countdown" id="countdown">00:00:00</div>
+                        </div>
+
+                        <!-- Prayer Times Grid -->
+                        <div class="prayer-times-grid">
+                            <div class="prayer-card glass-card" data-prayer="fajr">
+                                <div class="prayer-name">الفجر</div>
+                                <div class="prayer-time" id="fajrTime">--:--</div>
+                            </div>
+                            <div class="prayer-card glass-card" data-prayer="sunrise">
+                                <div class="prayer-name">الشروق</div>
+                                <div class="prayer-time" id="sunriseTime">--:--</div>
+                            </div>
+                            <div class="prayer-card glass-card" data-prayer="dhuhr">
+                                <div class="prayer-name">الظهر</div>
+                                <div class="prayer-time" id="dhuhrTime">--:--</div>
+                            </div>
+                            <div class="prayer-card glass-card" data-prayer="asr">
+                                <div class="prayer-name">العصر</div>
+                                <div class="prayer-time" id="asrTime">--:--</div>
+                            </div>
+                            <div class="prayer-card glass-card" data-prayer="maghrib">
+                                <div class="prayer-name">المغرب</div>
+                                <div class="prayer-time" id="maghribTime">--:--</div>
+                            </div>
+                            <div class="prayer-card glass-card" data-prayer="isha">
+                                <div class="prayer-name">العشاء</div>
+                                <div class="prayer-time" id="ishaTime">--:--</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quran Section -->
+            <section id="quran" class="section">
+                <div class="section-header">
+                    <h2>القرآن الكريم</h2>
+                </div>
+                <div class="quran-content">
+                    <div class="surah-selector glass-card">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--gold); font-weight: 600;">اختر
+                            السورة:</label>
+                        <select id="surahSelect" class="surah-dropdown">
+                            <option value="">اختر السورة...</option>
+                        </select>
+                    </div>
+                    <div class="surah-selector glass-card" style="margin-top: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--gold); font-weight: 600;">اختر
+                            القارئ:</label>
+                        <select id="reciterSelect" class="surah-dropdown">
+                            <option value="">اختر القارئ...</option>
+                        </select>
+                    </div>
+                    <div class="quran-text glass-card" id="quranText">
+                        <p class="placeholder-text">اختر سورة لعرض النص...</p>
+                    </div>
+                    <div class="audio-player glass-card" id="audioPlayer" style="display:none;">
+                        <button class="play-btn" id="playBtn">▶️</button>
+                        <button class="play-btn" id="stopBtn"
+                            style="background: rgba(255, 0, 0, 0.2); margin-right: 10px;">⏹️</button>
+                        <div class="reciter-info">
+                            <span id="reciterName">مشاري العفاسي</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasbeeh Section -->
+            <section id="tasbeeh" class="section">
+                <div class="section-header">
+                    <h2>السبحة الذكية</h2>
+                </div>
+                <div class="tasbeeh-container">
+                    <div class="tasbeeh-display glass-card">
+                        <div class="beads-animation" id="beadsAnimation"></div>
+                        <div class="counter-display" id="counterDisplay">0</div>
+                        <div class="goal-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="goal-text">الهدف: <span id="goalValue">100</span></div>
+                        </div>
+                        <button class="tasbeeh-btn" id="tasbeehBtn">
+                            <span class="btn-text">سبّح</span>
+                        </button>
+                        <div class="tasbeeh-controls">
+                            <button class="control-btn" id="resetBtn">إعادة</button>
+                            <input type="number" id="goalInput" value="100" min="1" class="goal-input">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dua Section -->
+            <section id="dua" class="section">
+                <div class="section-header">
+                    <h2>مكتبة الأدعية</h2>
+                </div>
+                <div class="dua-categories">
+                    <div class="category-card glass-card" data-category="morning">
+                        <div class="category-icon">🌅</div>
+                        <div class="category-name">أذكار الصباح</div>
+                    </div>
+                    <div class="category-card glass-card" data-category="evening">
+                        <div class="category-icon">🌙</div>
+                        <div class="category-name">أذكار المساء</div>
+                    </div>
+                    <div class="category-card glass-card" data-category="sleep">
+                        <div class="category-icon">😴</div>
+                        <div class="category-name">أذكار النوم</div>
+                    </div>
+                    <div class="category-card glass-card" data-category="travel">
+                        <div class="category-icon">✈️</div>
+                        <div class="category-name">أذكار السفر</div>
+                    </div>
+                    <div class="category-card glass-card" data-category="food">
+                        <div class="category-icon">🍽️</div>
+                        <div class="category-name">أدعية الطعام</div>
+                    </div>
+                    <div class="category-card glass-card" data-category="stress">
+                        <div class="category-icon">💚</div>
+                        <div class="category-name">أدعية الضيق</div>
+                    </div>
+                </div>
+                <div class="dua-list glass-card" id="duaList"></div>
+            </section>
+
+            <!-- Qibla Section -->
+            <section id="qibla" class="section">
+                <div class="section-header">
+                    <h2>القبلة</h2>
+                </div>
+                <div class="qibla-container glass-card">
+                    <div class="compass-display">
+                        <div class="compass-circle" id="compassCircle">
+                            <div class="kaaba-marker">🕋</div>
+                            <div class="compass-needle"></div>
+                        </div>
+                        <div class="direction-text" id="directionText">0°</div>
+                    </div>
+                    <button class="calibrate-btn" id="calibrateBtn">معايرة البوصلة</button>
+                </div>
+            </section>
+
+            <!-- AI Chatbot Section -->
+            <section id="chatbot" class="section">
+                <div class="section-header">
+                    <h2>الفتاوى الذكية</h2>
+                </div>
+                <div class="chat-container glass-card">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="bot-message">
+                            السلام عليكم! كيف يمكنني مساعدتك في أمور دينك؟
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." class="chat-input">
+                        <button id="sendBtn" class="send-btn">إرسال</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav glass-card">
+            <button class="nav-btn active" data-section="dashboard">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">الرئيسية</span>
+            </button>
+            <button class="nav-btn" data-section="quran">
+                <span class="nav-icon">📖</span>
+                <span class="nav-label">القرآن</span>
+            </button>
+            <button class="nav-btn" data-section="tasbeeh">
+                <span class="nav-icon">📿</span>
+                <span class="nav-label">السبحة</span>
+            </button>
+            <button class="nav-btn" data-section="dua">
+                <span class="nav-icon">🤲</span>
+                <span class="nav-label">الأدعية</span>
+            </button>
+            <button class="nav-btn" data-section="qibla">
+                <span class="nav-icon">🧭</span>
+                <span class="nav-label">القبلة</span>
+            </button>
+            <button class="nav-btn" data-section="chatbot">
+                <span class="nav-icon">💬</span>
+                <span class="nav-label">فتاوى</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="muslim-libya-app.js"></script>
+</body>
+
+</html>
